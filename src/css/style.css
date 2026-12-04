@@ -368,17 +368,6 @@ button:disabled {
   letter-spacing: -0.015em;
 }
 
-.cabecera__beta {
-  padding: 3px 7px 2px;
-  border: 1px solid var(--linea-fuerte);
-  border-radius: 999px;
-  font-family: var(--fuente-meta);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--tinta-tenue);
-}
-
 .cabecera__nav {
   display: flex;
   align-items: center;
@@ -525,7 +514,6 @@ button:disabled {
     font-size: 18px;
   }
 
-  .cabecera__beta,
   .cabecera__redes {
     display: none;
   }
