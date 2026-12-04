@@ -53,6 +53,7 @@
   document.querySelectorAll("a[href]").forEach(function (enlace) {
     if (
       enlace.closest(".tarjeta") ||
+      enlace.closest(".destacada") ||
       enlace.closest(".lista-entradas__item") ||
       enlace.closest("#grafo-svg")
     ) {

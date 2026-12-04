@@ -632,13 +632,13 @@ button:disabled {
   display: block;
   color: var(--tinta);
   text-decoration: none;
-  transform: rotate(-1.4deg);
+  transform: none;
   transition: transform 0.45s var(--curva);
-  animation: aparecer 0.8s var(--curva) 0.12s both;
+  animation: aparecer-opacidad 0.8s ease 0.12s both;
 }
 
 .destacada:hover {
-  transform: rotate(-0.4deg) translateY(-6px);
+  transform: translateY(-6px);
 }
 
 .destacada__hoja {
@@ -2486,4 +2486,11 @@ button:disabled {
   .destacada:hover {
     transform: none;
   }
+}
+
+/* Solo opacidad: una animación que toca transform anularía el efecto hover
+   de la tarjeta destacada (no se combinan). */
+@keyframes aparecer-opacidad {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
