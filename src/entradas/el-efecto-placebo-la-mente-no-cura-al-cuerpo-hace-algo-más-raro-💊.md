@@ -62,6 +62,10 @@ puente: >-
 
 
   La historia del placebo funcionó como un placebo: nadie le pidió pruebas porque nos hacía sentir mejor.
+relacionadas:
+  - el-cerebro-que-se-engaña-a-sí-mismo-🧠
+  - sigmund-freud-el-explorador-del-inconsciente-🧠
+  - el-cáncer-esa-pregunta-que-no-deja-dormir-🌙
 reflexion: >-
   Hay dos mitos que se sostienen mutuamente. El primero dice que la mente puede
   curar lo que sea si crees con suficiente fuerza. El segundo dice que, como el
