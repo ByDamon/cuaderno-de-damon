@@ -968,6 +968,10 @@ button:disabled {
     padding: 18px 16px 16px;
   }
 
+  .tema:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
   .tema__nombre {
     margin-top: 20px;
     font-size: 19px;
@@ -1220,7 +1224,7 @@ button:disabled {
   justify-content: space-between;
   gap: 8px 24px;
   padding-top: 20px;
-  padding-bottom: 28px;
+  padding-bottom: 92px; /* deja libre el espacio de la etiqueta de Netlify */
   border-top: 1px solid rgba(246, 241, 231, 0.14);
   font-family: var(--fuente-meta);
   font-size: 12px;
@@ -2142,7 +2146,7 @@ button:disabled {
   }
 
   .glosario__saltos {
-    top: 96px;
+    top: 105px;
   }
 }
 
@@ -2377,11 +2381,13 @@ button:disabled {
   font-size: 15px;
 }
 
-@media (max-width: 560px) {
+/* Netlify (plan gratis) pone su etiqueta fija abajo a la derecha (~200x64 px).
+   En pantallas angostas el aviso de cookies se apoya justo encima de ella. */
+@media (max-width: 640px) {
   .cookies-aviso {
     left: 12px;
     right: 12px;
-    bottom: 12px;
+    bottom: 76px;
     max-width: none;
   }
 
@@ -2493,4 +2499,39 @@ button:disabled {
 @keyframes aparecer-opacidad {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+/* En celular la línea de datos de la entrada se parte en dos: sin puntos
+   separadores para que ninguna línea empiece con "·". */
+@media (max-width: 560px) {
+  .hoja__fecha {
+    gap: 6px 16px;
+  }
+
+  .hoja__fecha > span + span::before {
+    content: none;
+  }
+}
+
+/* La cabecera mide ~105 px cuando el menú pasa a segunda fila: la barra
+   de letras del glosario se pega justo debajo, y al saltar a una letra
+   el título no queda escondido detrás de ambas barras. */
+.glosario__letra {
+  scroll-margin-top: 150px;
+}
+
+@media (max-width: 1020px) {
+  .glosario__saltos {
+    top: 105px;
+  }
+
+  .glosario__letra {
+    scroll-margin-top: 200px;
+  }
+}
+
+@media (max-width: 520px) {
+  .glosario__letra {
+    scroll-margin-top: 240px;
+  }
 }
