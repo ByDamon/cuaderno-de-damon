@@ -96,6 +96,8 @@ puente: >-
 
 
   La misma tarea, con la puerta cerrada, deja de ser un juego.
+relacionadas:
+  - el-cerebro-que-se-engaña-a-sí-mismo-🧠
 sugeridoPor: Pedro Andres Villasmil Semprun
 reflexion: >-
   Hay dos mitos que se sostienen mutuamente. El primero dice que los videojuegos
