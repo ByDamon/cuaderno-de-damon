@@ -5,7 +5,7 @@ permalink: /glosario/
 ---
 {% set grupos = collections.entradas | alfabetico %}
 {% set letrasConEntradas = collections.entradas | letrasConEntradas %}
-<section class="glosario">
+<section class="glosario envoltura envoltura--angosta">
   <h1 class="glosario__titulo">Glosario A-Z</h1>
   <p class="glosario__intro">
     Las mismas entradas, ordenadas como el índice de un libro real: por la
@@ -32,8 +32,8 @@ permalink: /glosario/
       {% set cat = entrada.data.categoria | categoriaInfo %}
       <li>
         <a href="{{ entrada.url }}" style="--color-cat: {{ cat.color }};">
-          <span class="glosario__punto" aria-hidden="true">{{ cat.emoji }}</span>
-          {{ entrada.data.title }}
+          <span class="punto" aria-hidden="true"></span>
+          {{ entrada | tituloEntrada }}
         </a>
       </li>
       {% endfor %}

@@ -1,5 +1,5 @@
 <div class="suscripcion{% if variante %} suscripcion--{{ variante }}{% endif %}">
-  <p class="suscripcion__texto">{{ texto or "📬 ¿Quieres que te avise por correo cuando publique una entrada nueva?" }}</p>
+  <p class="suscripcion__texto">{{ texto or "¿Te aviso por correo cuando publique una entrada nueva?" }}</p>
   <form class="suscripcion__form" data-suscripcion-form>
     <label class="sr-solo">Tu correo</label>
     <input type="email" name="email" placeholder="tu@correo.com" required />
@@ -38,17 +38,17 @@
           .then(function (resultado) {
             if (resultado.ok && resultado.cuerpo.ok) {
               form.hidden = true;
-              mensaje.textContent = "💌 ¡Listo! Te voy a avisar cuando publique algo nuevo.";
+              mensaje.textContent = "¡Listo! Te voy a avisar cuando publique algo nuevo.";
               mensaje.hidden = false;
               if (typeof enviarEvento === "function") enviarEvento("suscripcion_completada");
             } else {
-              mensaje.textContent = "⚠️ " + (resultado.cuerpo.error || "No se pudo suscribir. Intenta de nuevo.");
+              mensaje.textContent = (resultado.cuerpo.error || "No se pudo suscribir. Intenta de nuevo.");
               mensaje.hidden = false;
               boton.disabled = false;
             }
           })
           .catch(function () {
-            mensaje.textContent = "⚠️ No se pudo conectar. Intenta de nuevo en un momento.";
+            mensaje.textContent = "No se pudo conectar. Intenta de nuevo en un momento.";
             mensaje.hidden = false;
             boton.disabled = false;
           });

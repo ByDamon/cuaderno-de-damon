@@ -7,23 +7,27 @@ layout: layouts/base.njk
   <div class="progreso-lectura__barra"></div>
 </div>
 <article class="hoja" style="--color-cat: {{ cat.color }}; --color-cat-suave: {{ cat.colorSuave }};">
-  <p class="hoja__volver"><a href="/entradas/">← volver al índice</a></p>
+  <p class="hoja__volver"><a href="/entradas/">← Todas las entradas</a></p>
 
   <header class="hoja__cabecera">
     <p class="hoja__categoria">
-      <a href="/entradas/?categoria={{ cat.slug }}">{{ cat.emoji }} {{ cat.nombre }}</a>
+      <a href="/entradas/?categoria={{ cat.slug }}"><span class="punto" aria-hidden="true"></span>{{ cat.nombre }}</a>
     </p>
-    <h1 class="hoja__titulo" style="view-transition-name: titulo-{{ page.fileSlug }};">{{ title }}</h1>
+    <h1 class="hoja__titulo" style="view-transition-name: titulo-{{ page.fileSlug }};">{{ title | tituloLegible(explicacion, analogia, puente, reflexion) }}</h1>
     {% if sugeridoPor %}
-    <p class="hoja__sugerida">💌 Sugerida por {{ sugeridoPor }}</p>
+    <p class="hoja__sugerida">Tema sugerido por <strong>{{ sugeridoPor }}</strong></p>
     {% endif %}
-    <p class="hoja__fecha">
-      {{ date | fechaLarga }} · {{ explicacion | tiempoLectura(analogia, puente, reflexion, content) }}
-    </p>
-    <p class="hoja__madurez" style="--color-mad: {{ mad.color }};">{{ mad.emoji }} {{ mad.etiqueta }}</p>
-    <button type="button" id="boton-compartir" class="hoja__compartir" data-titulo="{{ title }}" data-url="{{ page.url | absoluteUrl(site.url) }}">
-      <span aria-hidden="true">🔗</span> Compartir
-    </button>
+    <div class="hoja__meta">
+      <p class="hoja__fecha">
+        <span>{{ date | fechaLarga }}</span>
+        <span>{{ explicacion | tiempoLectura(analogia, puente, reflexion, content) }}</span>
+        <span class="madurez" data-nivel="{{ mad.nivel }}" style="--color-mad: {{ mad.color }};"><span class="madurez__barras" aria-hidden="true"><i></i><i></i><i></i></span>{{ mad.etiqueta }}</span>
+      </p>
+      <button type="button" id="boton-compartir" class="hoja__compartir" data-titulo="{{ title }}" data-url="{{ page.url | absoluteUrl(site.url) }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5"/><path d="M7.5 8 12 3.5 16.5 8"/><path d="M5 12.5v6A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5v-6"/></svg>
+        Compartir
+      </button>
+    </div>
     <p class="hoja__compartir-mensaje" id="compartir-mensaje" aria-live="polite" hidden></p>
     {% if tags %}
     <ul class="hoja__tags">
@@ -49,7 +53,7 @@ layout: layouts/base.njk
 
     {% if analogia %}
     <section class="seccion">
-      <h2 class="seccion__titulo">🎨 Dibujo mental</h2>
+      <h2 class="seccion__titulo">Dibujo mental</h2>
       <div class="seccion__texto">{{ analogia | markdown | safe }}</div>
     </section>
     {% endif %}
@@ -57,7 +61,7 @@ layout: layouts/base.njk
     {% set relacionadasResueltas = relacionadas | resolverEntradas(collections.entradas) %}
     {% if puente or relacionadasResueltas.length %}
     <section class="seccion">
-      <h2 class="seccion__titulo">🔗 Puente con otro tema</h2>
+      <h2 class="seccion__titulo">Puente con otro tema</h2>
       {% if puente %}
       <div class="seccion__texto">{{ puente | markdown | safe }}</div>
       {% endif %}
@@ -66,7 +70,7 @@ layout: layouts/base.njk
         {% for rel in relacionadasResueltas %}
         {% set relCat = rel.data.categoria | categoriaInfo %}
         <li>
-          <a href="{{ rel.url }}" style="--color-cat: {{ relCat.color }};">{{ relCat.emoji }} {{ rel.data.title }}</a>
+          <a href="{{ rel.url }}" style="--color-cat: {{ relCat.color }};"><span class="relacionadas__categoria"><span class="punto" aria-hidden="true"></span>{{ relCat.nombre }}</span><span class="relacionadas__titulo">{{ rel | tituloEntrada }}</span></a>
         </li>
         {% endfor %}
       </ul>
@@ -83,14 +87,14 @@ layout: layouts/base.njk
 
     {% if reflexion %}
     <section class="reflexion">
-      <p class="reflexion__etiqueta">💭 Para seguir pensando</p>
+      <p class="reflexion__etiqueta">Para seguir pensando</p>
       <div class="reflexion__texto">{{ reflexion | markdown | safe }}</div>
     </section>
     {% endif %}
 
     {% if citasInfo.fuentes.length %}
-    <section class="seccion fuentes" aria-label="Fuentes citadas">
-      <h2 class="seccion__titulo">📚 Fuentes</h2>
+    <section class="fuentes" aria-label="Fuentes citadas">
+      <h2 class="fuentes__titulo">Fuentes</h2>
       <ol class="fuentes__lista">
         {% for fuente in citasInfo.fuentes %}
         <li id="fuente-{{ fuente.numero }}">
@@ -172,7 +176,7 @@ layout: layouts/base.njk
         navigator.clipboard
           .writeText(datos.url)
           .then(function () {
-            mostrarMensaje("🔗 Enlace copiado");
+            mostrarMensaje("Enlace copiado");
           })
           .catch(function () {
             mostrarMensaje("No se pudo copiar el enlace");

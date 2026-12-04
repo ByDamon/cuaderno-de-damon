@@ -3,7 +3,17 @@ const MarkdownIt = require("markdown-it");
 const pluginRss = require("@11ty/eleventy-plugin-rss");
 const path = require("path");
 const categorias = require("./src/_data/categorias.js");
-const { generarImagenesOg, slugOg } = require("./lib/og-imagenes");
+const { generarImagenesOg, slugOg, construirTitulo } = require("./lib/og-imagenes");
+
+const cacheTitulos = new Map();
+function tituloLegible(datos) {
+  const titulo = datos.title || "";
+  if (cacheTitulos.has(titulo)) return cacheTitulos.get(titulo);
+  const cuerpo = [datos.explicacion, datos.analogia, datos.puente, datos.reflexion].filter(Boolean).join(" ");
+  const resultado = construirTitulo(titulo, cuerpo) || titulo;
+  cacheTitulos.set(titulo, resultado);
+  return resultado;
+}
 
 const md = new MarkdownIt({ html: false, breaks: false });
 
@@ -37,9 +47,9 @@ function buscarCategoria(slug) {
 }
 
 const MADUREZ = {
-  boceto: { emoji: "🌱", etiqueta: "Idea en boceto", color: "#8a9a5b" },
-  desarrollo: { emoji: "🌿", etiqueta: "En desarrollo", color: "#5c8a52" },
-  madura: { emoji: "🌳", etiqueta: "Idea madura", color: "#3d6b3d" },
+  boceto: { nivel: 1, emoji: "🌱", etiqueta: "Idea en boceto", color: "#8a9a5b" },
+  desarrollo: { nivel: 2, emoji: "🌿", etiqueta: "En desarrollo", color: "#5c8a52" },
+  madura: { nivel: 3, emoji: "🌳", etiqueta: "Idea madura", color: "#3d6b3d" },
 };
 
 function buscarMadurez(slug) {
@@ -110,9 +120,39 @@ module.exports = function (eleventyConfig) {
       .toFormat("dd/LL/yyyy");
   });
 
+  eleventyConfig.addFilter("fechaMedia", (fecha) => {
+    return DateTime.fromJSDate(fecha, { zone: "utc" })
+      .setLocale("es")
+      .toFormat("d LLL yyyy")
+      .replace(".", "");
+  });
+
+  eleventyConfig.addFilter("mesAnio", (fecha) => {
+    return DateTime.fromJSDate(fecha, { zone: "utc" })
+      .setLocale("es")
+      .toFormat("LLLL 'de' yyyy");
+  });
+
+  // Los títulos se escriben en MAYÚSCULAS en el panel. Para mostrarlos en la
+  // web se pasan a mayúscula/minúscula normal (respetando nombres propios),
+  // igual que en las imágenes de vista previa. El dato guardado no cambia.
+  eleventyConfig.addFilter("tituloEntrada", (entrada) =>
+    entrada && entrada.data ? tituloLegible(entrada.data) : ""
+  );
+  eleventyConfig.addFilter("tituloLegible", (titulo, explicacion, analogia, puente, reflexion) =>
+    tituloLegible({ title: titulo, explicacion, analogia, puente, reflexion })
+  );
+
+  eleventyConfig.addFilter("contarCategoria",(entradas, slug) =>
+    (entradas || []).filter((e) => e.data.categoria === slug).length
+  );
+
   eleventyConfig.addFilter("markdown", (texto) => {
     if (!texto) return "";
-    return md.render(texto);
+    // Un párrafo que es solo negrita funciona como subtítulo dentro de la entrada.
+    return md
+      .render(texto)
+      .replace(/<p><strong>([^<]+)<\/strong><\/p>/g, '<p class="subtitulo"><strong>$1</strong></p>');
   });
 
   eleventyConfig.addFilter("citas", extraerYNumerarCitas);
@@ -239,7 +279,7 @@ module.exports = function (eleventyConfig) {
       const cat = buscarCategoria(e.data.categoria);
       return {
         id: e.fileSlug,
-        titulo: e.data.title,
+        titulo: tituloLegible(e.data),
         url: e.url,
         color: cat.color,
       };
@@ -269,7 +309,7 @@ module.exports = function (eleventyConfig) {
       const cat = buscarCategoria(e.data.categoria);
       return {
         url: e.url,
-        titulo: e.data.title,
+        titulo: tituloLegible(e.data),
         fecha: e.date.toISOString().slice(0, 10),
         emoji: cat.emoji,
         color: cat.color,
@@ -292,7 +332,7 @@ module.exports = function (eleventyConfig) {
       const minutos = Math.max(1, Math.round(total / 200));
 
       mapa[e.url] = {
-        titulo: e.data.title,
+        titulo: tituloLegible(e.data),
         resumen: e.data.resumen || "",
         emoji: cat.emoji,
         nombre: cat.nombre,

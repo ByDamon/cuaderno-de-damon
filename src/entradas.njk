@@ -3,13 +3,14 @@ layout: layouts/base.njk
 titulo: Índice de entradas — Cuaderno de Damon
 permalink: /entradas/
 ---
-<section class="indice">
+<section class="indice envoltura">
+  <p class="etiqueta">{{ collections.entradas.length }} entradas</p>
   <h1 class="indice__titulo">Índice de entradas</h1>
 
   <div class="filtros" role="group" aria-label="Filtrar por categoría">
     <button class="filtro filtro--activo" data-filtro="todas">Todas</button>
     {% for cat in categorias %}
-    <button class="filtro" data-filtro="{{ cat.slug }}" style="--color-cat: {{ cat.color }};">{{ cat.emoji }} {{ cat.nombre }}</button>
+    <button class="filtro" data-filtro="{{ cat.slug }}" style="--color-cat: {{ cat.color }};"><span class="punto" aria-hidden="true"></span>{{ cat.nombre }}</button>
     {% endfor %}
   </div>
 
@@ -29,14 +30,14 @@ permalink: /entradas/
     {% set subSlug = entrada.data.subcategoria | slugSubcategoria %}
     <li class="lista-entradas__item" data-categoria="{{ cat.slug }}" data-subcategoria="{{ subSlug }}" style="--color-cat: {{ cat.color }};">
       <a href="{{ entrada.url }}">
-        <span class="lista-entradas__titulo" style="view-transition-name: titulo-{{ entrada.fileSlug }};">{{ entrada.data.title }}</span>
+        <span class="lista-entradas__titulo" style="view-transition-name: titulo-{{ entrada.fileSlug }};">{{ entrada | tituloEntrada }}</span>
         <span class="lista-entradas__meta">
-          <span class="lista-entradas__categoria">{{ cat.emoji }} {{ cat.nombre }}</span>
+          <span class="lista-entradas__categoria"><span class="punto" aria-hidden="true"></span>{{ cat.nombre }}</span>
           {% if entrada.data.subcategoria %}
-          <span class="lista-entradas__subcategoria">↳ {{ entrada.data.subcategoria }}</span>
+          <span class="lista-entradas__subcategoria">{{ entrada.data.subcategoria }}</span>
           {% endif %}
-          <span class="lista-entradas__madurez" style="--color-mad: {{ mad.color }};">{{ mad.emoji }} {{ mad.etiqueta }}</span>
-          <span class="lista-entradas__fecha">{{ entrada.data.date | fechaCorta }}</span>
+          <span class="madurez" data-nivel="{{ mad.nivel }}" style="--color-mad: {{ mad.color }};"><span class="madurez__barras" aria-hidden="true"><i></i><i></i><i></i></span>{{ mad.etiqueta }}</span>
+          <span class="lista-entradas__fecha">{{ entrada.data.date | fechaMedia }}</span>
         </span>
       </a>
     </li>

@@ -25,9 +25,7 @@
     tarjeta.innerHTML =
       '<p class="vista-previa__categoria" style="--color-cat:' +
       info.color +
-      '">' +
-      info.emoji +
-      " " +
+      '"><span class="punto" aria-hidden="true"></span>' +
       info.nombre +
       "</p>" +
       '<p class="vista-previa__titulo">' +

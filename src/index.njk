@@ -2,49 +2,54 @@
 layout: layouts/base.njk
 titulo: Cuaderno de Damon — Portada
 ---
-<section class="portada">
-  <div class="portada__hero">
-    <svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de un planeta en órbita, un átomo y una línea de pulso, representando el universo, la ciencia y la medicina">
-      <line x1="30" y1="152" x2="690" y2="152" stroke="var(--linea)" stroke-width="1.5" stroke-dasharray="1 8" stroke-linecap="round" />
+{% set destacada = collections.entradas | first %}
+{% set masAntigua = collections.entradas | last %}
 
-      <g>
-        <ellipse cx="130" cy="100" rx="75" ry="26" transform="rotate(-18 130 100)" fill="none" stroke="#3a6ea5" stroke-width="2" opacity="0.9" />
-        <circle cx="130" cy="100" r="9" fill="var(--papel)" stroke="#3a6ea5" stroke-width="2.5" />
-        <circle cx="196" cy="83" r="5" fill="#3a6ea5" />
-        <circle cx="55" cy="56" r="1.6" fill="#3a6ea5" opacity="0.6" />
-        <circle cx="212" cy="62" r="1.4" fill="#3a6ea5" opacity="0.6" />
-        <circle cx="68" cy="146" r="1.6" fill="#3a6ea5" opacity="0.6" />
-      </g>
-
-      <g>
-        <ellipse cx="365" cy="100" rx="58" ry="22" fill="none" stroke="#4c8c62" stroke-width="2" opacity="0.9" />
-        <ellipse cx="365" cy="100" rx="58" ry="22" fill="none" stroke="#4c8c62" stroke-width="2" opacity="0.9" transform="rotate(60 365 100)" />
-        <ellipse cx="365" cy="100" rx="58" ry="22" fill="none" stroke="#4c8c62" stroke-width="2" opacity="0.9" transform="rotate(120 365 100)" />
-        <circle cx="365" cy="100" r="5" fill="#4c8c62" />
-      </g>
-
-      <g>
-        <path d="M470 100 H500 L515 66 L535 132 L552 100 H650" fill="none" stroke="#7c4fa0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-      </g>
-
-      <path d="M652 40 L656 50 L666 54 L656 58 L652 68 L648 58 L638 54 L648 50 Z" fill="var(--acento)" opacity="0.85" />
-    </svg>
+<section class="portada envoltura">
+  <div class="portada__texto">
+    <p class="etiqueta">{{ site.subtitulo }}</p>
+    <h1 class="portada__titulo">No colecciono datos. <em>Cultivo preguntas.</em></h1>
+    <p class="portada__intro">{{ site.introPortada }}</p>
+    <div class="portada__acciones">
+      {% if destacada %}
+      <a class="boton" href="{{ destacada.url }}">Leer la última entrada</a>
+      {% endif %}
+      <a class="boton boton--linea" href="/entradas/">Ver todas las entradas</a>
+    </div>
+    {% if destacada %}
+    <ul class="portada__datos">
+      <li><strong>{{ collections.entradas.length }}</strong> entradas</li>
+      <li><strong>{{ categorias.length }}</strong> temas</li>
+      <li>escribiendo desde {{ masAntigua.data.date | mesAnio }}</li>
+    </ul>
+    {% endif %}
   </div>
 
-  <p class="portada__intro">{{ site.introPortada }}</p>
-  <p class="portada__lema">
-    <span class="portada__lema-texto">No colecciono datos. Cultivo preguntas.</span>
-    <svg class="portada__lema-trazo" viewBox="0 0 220 14" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M4 8 C 40 2, 70 12, 110 6 S 180 2, 216 8" fill="none" stroke="var(--acento-suave)" stroke-width="2" stroke-linecap="round" />
-    </svg>
-  </p>
+  {% if destacada %}
+  {% set cat = destacada.data.categoria | categoriaInfo %}
+  <a class="destacada" href="{{ destacada.url }}" style="--color-cat: {{ cat.color }};">
+    <span class="destacada__anillas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="destacada__hoja">
+      <span class="destacada__nota">la más reciente</span>
+      <span class="destacada__categoria"><span class="punto" aria-hidden="true"></span>{{ cat.nombre }}</span>
+      <span class="destacada__titulo" style="view-transition-name: titulo-{{ destacada.fileSlug }};">{{ destacada | tituloEntrada }}</span>
+      {% if destacada.data.resumen %}<span class="destacada__resumen">{{ destacada.data.resumen }}</span>{% endif %}
+      <span class="destacada__pie">
+        <span>{{ destacada.data.date | fechaMedia }}</span>
+        <span class="destacada__leer">Leer →</span>
+      </span>
+    </span>
+  </a>
+  {% endif %}
 </section>
 
-{% set variante = "mini" %}
-{% set texto = "✒️ Avísame por correo cuando publique algo nuevo" %}
-{% include "partials/suscripcion.njk" %}
+<div class="envoltura">
+  {% set variante = "mini" %}
+  {% set texto = "Te aviso por correo cuando publique una entrada nueva. Sin spam, solo eso." %}
+  {% include "partials/suscripcion.njk" %}
+</div>
 
-<section class="tal-dia" id="tal-dia" hidden aria-live="polite"></section>
+<section class="tal-dia envoltura" id="tal-dia" hidden aria-live="polite"></section>
 <script id="tal-dia-datos" type="application/json">{{ collections.talDiaComoHoy | json | safe }}</script>
 <script>
   (function () {
@@ -86,14 +91,14 @@ titulo: Cuaderno de Damon — Portada
       return anios === 1 ? "hace 1 año" : "hace " + anios + " años";
     }
 
-    var html = '<p class="tal-dia__titulo">📌 Tal día como hoy…</p><ul class="tal-dia__lista">';
+    var html = '<p class="tal-dia__titulo">Tal día como hoy</p><ul class="tal-dia__lista">';
     coincidencias.forEach(function (item) {
       var e = item.entrada;
       var anios = anioActual - item.fecha.getFullYear();
       html +=
-        '<li><a href="' + e.url + '" style="--color-cat: ' + e.color + '; --color-cat-suave: ' + e.colorSuave + ';">' +
+        '<li><a href="' + e.url + '" style="--color-cat: ' + e.color + ';">' +
         '<span class="tal-dia__antiguedad">' + etiquetaAnios(anios) + '</span>' +
-        '<span class="tal-dia__entrada">' + e.emoji + " " + e.titulo + "</span>" +
+        '<span class="tal-dia__entrada">' + e.titulo + "</span>" +
         "</a></li>";
     });
     html += "</ul>";
@@ -103,34 +108,43 @@ titulo: Cuaderno de Damon — Portada
   })();
 </script>
 
-<section class="portada__temas">
-  <h2 class="portada__temas-titulo">Explora por tema</h2>
-  <div class="temas">
-    {% for cat in categorias %}
-    <a class="tema" href="/entradas/?categoria={{ cat.slug }}" style="--color-cat: {{ cat.color }};">
-      <span class="tema__emoji">{{ cat.emoji }}</span>
-      <span class="tema__nombre">{{ cat.nombre }}</span>
-      <span class="tema__descripcion">{{ cat.descripcion }}</span>
-    </a>
-    {% endfor %}
+<section class="ultimas envoltura">
+  <div class="encabezado-seccion">
+    <h2 class="encabezado-seccion__titulo">Últimas páginas escritas</h2>
+    <a class="encabezado-seccion__enlace" href="/entradas/">Ver el índice completo →</a>
   </div>
-</section>
-
-<section class="ultimas">
-  <h2 class="ultimas__titulo">Últimas páginas escritas</h2>
   <div class="tarjetas">
     {% for entrada in collections.entradas %}
-      {% if loop.index <= 4 %}
+      {% if loop.index > 1 and loop.index <= 7 %}
       {% set cat = entrada.data.categoria | categoriaInfo %}
       {% set mad = entrada.data.madurez | madurezInfo %}
-      <a class="tarjeta" href="{{ entrada.url }}" style="--color-cat: {{ cat.color }}; --color-cat-suave: {{ cat.colorSuave }};">
-        <p class="tarjeta__categoria">{{ cat.emoji }} {{ cat.nombre }}</p>
-        <h3 class="tarjeta__titulo" style="view-transition-name: titulo-{{ entrada.fileSlug }};">{{ entrada.data.title }}</h3>
+      <a class="tarjeta" href="{{ entrada.url }}" style="--color-cat: {{ cat.color }};">
+        <p class="tarjeta__categoria"><span class="punto" aria-hidden="true"></span>{{ cat.nombre }}</p>
+        <h3 class="tarjeta__titulo" style="view-transition-name: titulo-{{ entrada.fileSlug }};">{{ entrada | tituloEntrada }}</h3>
         <p class="tarjeta__resumen">{{ entrada.data.resumen }}</p>
-        <p class="tarjeta__fecha">{{ entrada.data.date | fechaCorta }} · <span class="tarjeta__madurez" style="--color-mad: {{ mad.color }};">{{ mad.emoji }} {{ mad.etiqueta }}</span></p>
+        <p class="tarjeta__fecha">
+          <span>{{ entrada.data.date | fechaMedia }}</span>
+          <span class="madurez" data-nivel="{{ mad.nivel }}" style="--color-mad: {{ mad.color }};" title="{{ mad.etiqueta }}"><span class="madurez__barras" aria-hidden="true"><i></i><i></i><i></i></span>{{ mad.etiqueta }}</span>
+        </p>
       </a>
       {% endif %}
     {% endfor %}
   </div>
-  <p class="ultimas__ver-todas"><a href="/entradas/">Ver el índice completo →</a></p>
+</section>
+
+<section class="portada__temas envoltura">
+  <div class="encabezado-seccion">
+    <h2 class="encabezado-seccion__titulo">Explora por tema</h2>
+  </div>
+  <div class="temas">
+    {% for cat in categorias %}
+    {% set cuenta = collections.entradas | contarCategoria(cat.slug) %}
+    <a class="tema" href="/entradas/?categoria={{ cat.slug }}" style="--color-cat: {{ cat.color }};">
+      <span class="tema__numero">{{ "0" if loop.index < 10 }}{{ loop.index }}</span>
+      <span class="tema__nombre">{{ cat.nombre }}</span>
+      <span class="tema__descripcion">{{ cat.descripcion }}</span>
+      <span class="tema__cuenta">{{ cuenta }} {{ "entrada" if cuenta == 1 else "entradas" }}</span>
+    </a>
+    {% endfor %}
+  </div>
 </section>

@@ -1,32 +1,58 @@
 <footer class="pie">
-  <p>Escrito y encuadernado por {{ site.autor }} · {{ anioActual }}</p>
-  {% if site.instagramUrl or site.xUrl or site.pinterestUrl %}
-  <p class="pie__redes">
-    {% if site.pinterestUrl %}
-    <a href="{{ site.pinterestUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="9.5" />
-        <path d="M10 17.5c.5-2.2 1.3-5.7 1.7-7.6M11.3 13.2c-.3.9-.1 1.8.8 1.8 1.7 0 2.9-1.9 2.9-4 0-1.9-1.4-3.3-3.5-3.3-2.5 0-4 1.9-4 3.9 0 .9.4 1.6.9 2" />
-      </svg>
-    </a>
+  <div class="pie__fila envoltura">
+    <div class="pie__marca">
+      <p class="pie__titulo">{{ site.titulo }}</p>
+      <p class="pie__lema">No colecciono datos. Cultivo preguntas.</p>
+    </div>
+
+    <nav class="pie__nav" aria-label="Pie de página">
+      <a href="/entradas/">Entradas</a>
+      <a href="/mapa/">Mapa</a>
+      <a href="/glosario/">Glosario</a>
+      <a href="/sobre/">Sobre</a>
+      <a href="/sugerencia/">Sugerir un tema</a>
+      <a href="/feed.xml">RSS</a>
+    </nav>
+
+    {% if site.instagramUrl or site.xUrl or site.pinterestUrl %}
+    <p class="pie__redes">
+      {% if site.instagramUrl %}
+      <a href="{{ site.instagramUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5.5" />
+          <circle cx="12" cy="12" r="4.1" />
+          <circle cx="17.35" cy="6.65" r="0.6" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+      {% endif %}
+      {% if site.pinterestUrl %}
+      <a href="{{ site.pinterestUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="M10 17.5c.5-2.2 1.3-5.7 1.7-7.6M11.3 13.2c-.3.9-.1 1.8.8 1.8 1.7 0 2.9-1.9 2.9-4 0-1.9-1.4-3.3-3.5-3.3-2.5 0-4 1.9-4 3.9 0 .9.4 1.6.9 2" />
+        </svg>
+      </a>
+      {% endif %}
+      {% if site.xUrl %}
+      <a href="{{ site.xUrl }}" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <line x1="5" y1="5" x2="19" y2="19" />
+          <line x1="19" y1="5" x2="5" y2="19" />
+        </svg>
+      </a>
+      {% endif %}
+    </p>
     {% endif %}
-    {% if site.instagramUrl %}
-    <a href="{{ site.instagramUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3" y="3" width="18" height="18" rx="5.5" />
-        <circle cx="12" cy="12" r="4.1" />
-        <circle cx="17.35" cy="6.65" r="0.6" fill="currentColor" stroke="none" />
-      </svg>
-    </a>
-    {% endif %}
-    {% if site.xUrl %}
-    <a href="{{ site.xUrl }}" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
-        <line x1="5" y1="5" x2="19" y2="19" />
-        <line x1="19" y1="5" x2="5" y2="19" />
-      </svg>
-    </a>
-    {% endif %}
-  </p>
-  {% endif %}
+  </div>
+
+  <div class="pie__base envoltura">
+    <p>Escrito por {{ site.autor }} · {{ anioActual }}</p>
+    <p class="pie__credito">
+      Diseño y desarrollo:
+      <a href="https://www.bydamon.workers.dev/" target="_blank" rel="noopener">
+        <span class="pie__gato" aria-hidden="true">
+          <svg viewBox="22 8 76 80"><path d="M30 54 28 13l19 15h26l19-15-2 41a30 25 0 0 1-60 0z" fill="#121212"/><path d="M33 21 34.5 36 44 29zM87 21 85.5 36 76 29z" fill="#d4271d"/><ellipse cx="46" cy="45" rx="8.5" ry="7" fill="#f2d23c"/><ellipse cx="46" cy="46" rx="1.9" ry="5.4" fill="#121212"/><path d="M36 36h20v9L36 41z" fill="#121212"/><ellipse cx="74" cy="45" rx="8.5" ry="7" fill="#f2d23c"/><ellipse cx="74" cy="46" rx="1.9" ry="5.4" fill="#121212"/><path d="M64 36h20v5L64 45z" fill="#121212"/><clipPath id="pie-gato-boca"><path d="M45 63Q64 66 84 53Q80 73 62 73Q50 72 45 63z"/></clipPath><path d="M45 63Q64 66 84 53Q80 73 62 73Q50 72 45 63z" fill="#fff"/><g clip-path="url(#pie-gato-boca)" stroke="#121212" stroke-width="1.6"><path d="M54 50v30"/><path d="M62 50v30"/><path d="M70 50v30"/><path d="M77 50v30"/></g></svg>
+        </span>ByDamon</a>
+    </p>
+  </div>
 </footer>

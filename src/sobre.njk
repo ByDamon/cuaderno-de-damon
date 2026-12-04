@@ -3,7 +3,7 @@ layout: layouts/base.njk
 titulo: Sobre este cuaderno — Cuaderno de Damon
 permalink: /sobre/
 ---
-<section class="sobre">
+<section class="sobre envoltura envoltura--angosta">
   <h1 class="sobre__titulo">Sobre este cuaderno</h1>
 
   <p>
@@ -28,18 +28,18 @@ permalink: /sobre/
   <p>Los colores no son decoración. Son mi mapa:</p>
   <ul class="sobre__mapa">
     {% for cat in categorias %}
-    <li style="--color-cat: {{ cat.color }};">{{ cat.emoji }} {{ cat.nombre }}</li>
+    <li style="--color-cat: {{ cat.color }};"><span class="punto" aria-hidden="true"></span>{{ cat.nombre }}</li>
     {% endfor %}
   </ul>
 
   {% set madBoceto = "boceto" | madurezInfo %}
   {% set madDesarrollo = "desarrollo" | madurezInfo %}
   {% set madMadura = "madura" | madurezInfo %}
-  <p class="sobre__madurez-intro">Y junto a la fecha, una hojita cuenta qué tan crecida está la idea todavía:</p>
+  <p class="sobre__madurez-intro">Y junto a la fecha, tres rayitas cuentan qué tan crecida está la idea todavía:</p>
   <ul class="sobre__madurez">
-    <li><span class="hoja__madurez" style="--color-mad: {{ madBoceto.color }};">{{ madBoceto.emoji }} {{ madBoceto.etiqueta }}</span> la acabo de anotar.</li>
-    <li><span class="hoja__madurez" style="--color-mad: {{ madDesarrollo.color }};">{{ madDesarrollo.emoji }} {{ madDesarrollo.etiqueta }}</span> la sigo masticando.</li>
-    <li><span class="hoja__madurez" style="--color-mad: {{ madMadura.color }};">{{ madMadura.emoji }} {{ madMadura.etiqueta }}</span> ya se siente asentada, por ahora.</li>
+    <li><span class="madurez" data-nivel="{{ madBoceto.nivel }}" style="--color-mad: {{ madBoceto.color }};"><span class="madurez__barras" aria-hidden="true"><i></i><i></i><i></i></span>{{ madBoceto.etiqueta }}</span> la acabo de anotar.</li>
+    <li><span class="madurez" data-nivel="{{ madDesarrollo.nivel }}" style="--color-mad: {{ madDesarrollo.color }};"><span class="madurez__barras" aria-hidden="true"><i></i><i></i><i></i></span>{{ madDesarrollo.etiqueta }}</span> la sigo masticando.</li>
+    <li><span class="madurez" data-nivel="{{ madMadura.nivel }}" style="--color-mad: {{ madMadura.color }};"><span class="madurez__barras" aria-hidden="true"><i></i><i></i><i></i></span>{{ madMadura.etiqueta }}</span> ya se siente asentada, por ahora.</li>
   </ul>
 
   <h2 class="sobre__subtitulo">¿Por qué hago esto?</h2>

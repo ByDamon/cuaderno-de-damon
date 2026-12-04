@@ -1,32 +1,21 @@
+{% set urlActual = page.url or "" %}
 <header class="cabecera">
-  <a href="/" class="cabecera__marca">
-    <span class="cabecera__cinta" aria-hidden="true"></span>
-    <span class="cabecera__titulo">{{ site.titulo }}</span>
-  </a>
-  <svg class="cabecera__trazo" viewBox="0 0 260 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M4 9 C 50 2, 90 14, 130 7 S 210 2, 256 9" fill="none" stroke="var(--acento-suave)" stroke-width="2.5" stroke-linecap="round" />
-  </svg>
-  <ul class="cabecera__paleta" aria-hidden="true">
-    {% for cat in categorias %}
-    <li style="--color-cat: {{ cat.color }};">{{ cat.emoji }}</li>
-    {% endfor %}
-  </ul>
-  <p class="cabecera__subtitulo">{{ site.subtitulo }}</p>
-  <nav class="cabecera__nav">
-    <div class="cabecera__nav-links">
-      <a href="/">Portada</a>
-      <a href="/entradas/">Índice de entradas</a>
-      <a href="/sobre/">Sobre este cuaderno</a>
-      <a href="/mapa/">Mapa</a>
-      <a href="/glosario/">Glosario A-Z</a>
-      <a href="/sugerencia/">Sugerencia</a>
-    </div>
-    <div class="cabecera__nav-fila">
-      {% if collections.entradas.length %}
-      <button type="button" id="boton-sorpresa" class="boton-sorpresa" data-urls='{{ collections.entradas | urlsJSON | safe }}'>
-        <span class="boton-sorpresa__dado" aria-hidden="true">🎲</span> Sorpréndeme
-      </button>
-      {% endif %}
+  <div class="cabecera__fila envoltura">
+    <a href="/" class="cabecera__marca" aria-label="{{ site.titulo }}, portada">
+      <img class="cabecera__logo" src="/favicon.svg" alt="" width="38" height="38">
+      <span class="cabecera__titulo">{{ site.titulo }}</span>
+      <span class="cabecera__beta">beta</span>
+    </a>
+
+    <nav class="cabecera__nav" aria-label="Secciones">
+      <a href="/entradas/"{% if urlActual.indexOf("/entradas/") == 0 %} aria-current="page"{% endif %}>Entradas</a>
+      <a href="/mapa/"{% if urlActual == "/mapa/" %} aria-current="page"{% endif %}>Mapa</a>
+      <a href="/glosario/"{% if urlActual == "/glosario/" %} aria-current="page"{% endif %}>Glosario</a>
+      <a href="/sobre/"{% if urlActual == "/sobre/" %} aria-current="page"{% endif %}>Sobre</a>
+      <a href="/sugerencia/"{% if urlActual.indexOf("/sugerencia/") == 0 %} aria-current="page"{% endif %}>Sugerir un tema</a>
+    </nav>
+
+    <div class="cabecera__acciones">
       {% if site.instagramUrl or site.pinterestUrl %}
       <p class="cabecera__redes">
         {% if site.instagramUrl %}
@@ -48,6 +37,17 @@
         {% endif %}
       </p>
       {% endif %}
+      {% if collections.entradas.length %}
+      <button type="button" id="boton-sorpresa" class="boton-sorpresa" aria-label="Sorpréndeme: abrir una entrada al azar" title="Abrir una entrada al azar" data-urls='{{ collections.entradas | urlsJSON | safe }}'>
+        <svg class="boton-sorpresa__dado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3.5" y="3.5" width="17" height="17" rx="4" />
+          <circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none" />
+          <circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none" />
+          <circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none" />
+        </svg>
+        <span class="boton-sorpresa__texto">Sorpréndeme</span>
+      </button>
+      {% endif %}
     </div>
-  </nav>
+  </div>
 </header>
